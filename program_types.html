@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>choose your field here</title>
+
+   <!--====== Title ======-->
+   <title>Educational Advices</title>
+    
+   <meta name="description" content="">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+
+   <!--====== Favicon Icon ======-->
+   <link rel="shortcut icon" href="assets/images/favicon.png" type="image/png">
+       
+   <!--====== Animate CSS ======-->
+   <link rel="stylesheet" href="assets/css/animate.css">
+       
+   <!--====== Glide CSS ======-->
+   <link rel="stylesheet" href="assets/css/tiny-slider.css">
+       
+   <!--====== Line Icons CSS ======-->
+   <link rel="stylesheet" href="assets/css/LineIcons.2.0.css">
+       
+   <!--====== Bootstrap CSS ======-->
+   <link rel="stylesheet" href="assets/css/bootstrap-5.0.0-beta1.min.css">
+   
+   <!--====== Default CSS ======-->
+   <link rel="stylesheet" href="assets/css/default.css">
+   
+   <!--====== Style CSS ======-->
+   <link rel="stylesheet" href="assets/css/style.css">
+   <link rel="stylesheet" href="styles.css">
+  <script>
+    const translations = {
+      en: {
+       
+        intro: "Please select the type of program you are interested in:",
+        options: [
+          { label: "Foundation Year / Studienkolleg", link: "foundation.html" },
+          { label: "Bachelor’s Degree", link: "foundation.html" },
+          { label: "Dual Study Program", link: "foundation.html" },
+          { label: "Master’s Degree", link: "foundation.html" },
+          { label: "Certificate Programs", link: "foundation.htmll" },
+          { label: "Language Course", link: "foundation.html" }
+        ],
+        next: "Next"
+      },
+      ar: {
+
+        intro: "يرجى اختيار نوع البرنامج الذي ترغب في الالتحاق به:",
+        options: [
+          { label: "السنة التأسيسية / Studienkolleg", link: "foundation.html" },
+          { label: "درجة البكالوريوس", link: "foundation.html" },
+          { label: "برنامج الدراسة المزدوج", link: "foundation.html" },
+          { label: "درجة الماجستير", link: "foundation.html" },
+          { label: "برامج الشهادات", link: "foundation.html" },
+          { label: "دورة لغة", link: "foundation.html" }
+        ],
+        next: "التالي"
+      },
+      de: {
+   
+        intro: "Bitte wählen Sie den gewünschten Programmtyp aus:",
+        options: [
+          { label: "Studienkolleg / Vorbereitungsjahr", link: "foundation.html" },
+          { label: "Bachelorstudium", link: "foundation.html" },
+          { label: "Duales Studium", link: "foundation.html" },
+          { label: "Masterstudium", link: "foundation.html" },
+          { label: "Zertifikatsprogramme", link: "foundation.html" },
+          { label: "Sprachkurs", link: "foundation.html" }
+        ],
+        next: "Weiter"
+      },
+
+      ps: {
+    intro: "مهرباني وکړئ د پروګرام ډول غوره کړئ:",
+    options: [
+      { label: "مطالعاتي کال / د چمتووالي کال", link: "foundation.html" },
+      { label: "لیسانس زده کړې", link: "foundation.html" },
+      { label: "مزدور زده کړې (دوګانه تحصیل)", link: "foundation.html" },
+      { label: "ماستر زده کړې", link: "foundation.html" },
+      { label: "سند پروګرامونه", link: "foundation.html" },
+      { label: "د ژبې کورس", link: "foundation.html" }
+    ],
+    next: "بل"
+  }
+    };
+
+    function setLanguage(lang) {
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.documentElement.dir = lang === 'ps' ? 'rtl' : 'ltr';
+      localStorage.setItem('language', lang);
+      const t = translations[lang];
+
+      document.getElementById("pageTitle").textContent = t.title;
+      document.getElementById("introText").textContent = t.intro;
+      const optionsList = document.getElementById("programOptions");
+      optionsList.innerHTML = "";
+      t.options.forEach(opt => {
+        const li = document.createElement("li");
+        const link = document.createElement("a");
+        link.textContent = opt.label;
+        link.href = opt.link;
+        link.className = "block p-2 bg-gray-200 my-1 rounded hover:bg-green-200 text-black no-underline";
+        li.appendChild(link);
+        optionsList.appendChild(li);
+      });
+      document.getElementById("nextBtn").textContent = t.next;
+    }
+
+    window.onload = () => {
+      const savedLang = localStorage.getItem("language") || "en";
+      document.getElementById("languageSelect").value = savedLang;
+      setLanguage(savedLang);
+
+      const nextBtn = document.getElementById("nextBtn");
+      nextBtn.addEventListener("click", function (e) {
+        e.preventDefault();
+        const lang = localStorage.getItem("language") || "en";
+        window.location.href = `step2.html?lang=${lang}`;
+      });
+    };
+  </script>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+
+</head>
+<body class="bg-gray-50 min-h-screen p-6">
+
+  <nav class="navbar">
+     <div class="logo">  <img id="logo" src="assets/images/logo.jpg" alt="Logo" style="border-radius: 50%; width: 40px; height: 40px; margin-left: 0px;">
+      </div>
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="burger">
+        <div class="line"></div>
+        <div class="line"></div>
+        <div class="line"></div>
+    </div>
+</nav>
+
+  
+ 
+
+  <header class="flex justify-between items-center mb-6">
+    <h1 id="pageTitle" class="text-2xl "></h1>
+    <select id="languageSelect" class="border rounded p-1" onchange="setLanguage(this.value)">
+      <option value="en">English</option>
+      <option value="ar">العربية</option>
+      <option value="de">Deutsch</option>
+      <option value="ps">pashto</option>
+    </select>
+  </header>
+
+  <main class="bg-white p-6 rounded shadow-md max-w-2xl mx-auto">
+    <p id="introText" class="mb-4">Please select the type of program you are interested in:</p>
+    <ul id="programOptions" class="mb-6"></ul>
+   
+  </main>
+  
+   
+  <footer class="footer" style="margin-top: 150px;">
+    <div class="footer-content">
+        <p>&copy; 2025 Your Company. All rights reserved.</p>
+        <div class="footer-links">
+            <a href="privacy.html">Privacy Policy</a>
+        
+        </div>
+    </div>
+</footer>
+<script src="script1.js"></script>
+</body>
+</html>

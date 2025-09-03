@@ -1,0 +1,205 @@
+
+
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fee Payment Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://js.stripe.com/v3/"></script>
+    
+    <style>
+        body { background-color: #f8f9fa; padding-top: 40px; }
+        .payment-form {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .form-title { margin-bottom: 30px; text-align: center; color: #2c3e50; }
+        .btn-pay {
+            background-color: #6772e5;
+            border: none;
+            width: 100%;
+            padding: 12px;
+            font-weight: 600;
+        }
+        .card-element {
+            border: 1px solid #ced4da;
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+    </style>
+
+<script>
+    function loadGoogleTranslate() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'en',
+        includedLanguages: 'en,de,ar,ps',
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+        autoDisplay: false // Prevents automatic popup
+      }, 'google_element');
+      
+      // Force re-display on refresh
+      if(sessionStorage.getItem('googleTranslateShown')) {
+        document.querySelector('.goog-te-combo').dispatchEvent(new Event('change'));
+      }
+      sessionStorage.setItem('googleTranslateShown', 'true');
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">   <img id="logo" src="assets/images/logo.jpg" alt="Logo" style="border-radius: 50%; width: 40px; height: 40px; margin-left: 0px;">
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html">About</a></li>
+            <li><a href="index.html">Services</a></li>
+            <li><a href="index.html">Contact</a></li>
+            <li><div style= "margin-left: 10px;" >
+    <div id="google_element"></div>
+    <script src="https://translate.google.com/translate_a/element.js?cb=loadGoogleTranslate"></script>
+    <script>
+      function loadGoogleTranslate() {
+        new google.translate.TranslateElement({
+          pageLanguage: 'en', // Default language (English)
+          includedLanguages: 'en,de,ar,ps', // Only show English, German, Arabic
+          layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+        }, 'google_element');
+      }
+    </script>
+  </div></li>
+        </ul>
+        <div class="burger">
+            <div class="line"></div>
+            <div class="line"></div>
+            <div class="line"></div>
+        </div>
+    </nav>
+
+    <div class="container" style="margin-top: 15px;">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="payment-form">
+                    <h2 class="form-title">Fee Payment</h2>
+                    
+                    <form id="payment-form">
+                        <div class="mb-3">
+                            <label for="user-id" class="form-label">ID Number</label>
+                            <input type="text" class="form-control" id="user-id" placeholder="Enter your ID" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email Address</label>
+                            <input type="email" class="form-control" id="email" placeholder="Enter your email" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="amount" class="form-label">Payment Amount ($)</label>
+                            <input type="number" class="form-control" id="amount" placeholder="Enter amount" min="1" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Card Details</label>
+                            <div id="card-element" class="card-element">
+                                <!-- Stripe Card Element will be inserted here -->
+                            </div>
+                            <div id="card-errors" role="alert" class="text-danger"></div>
+                        </div>
+                        
+                        <button id="submit-button" class="btn btn-primary btn-pay">
+                            <span id="button-text">Pay Now</span>
+                            <span id="button-spinner" class="spinner-border spinner-border-sm" role="status" aria-hidden="true" style="display: none;"></span>
+                        </button>
+                    </form>
+                    
+                    <div id="payment-result" class="mt-3" style="display: none;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Stripe with your publishable key
+        // Replace 'pk_test_your_key_here' with your actual Stripe test key
+        const stripe = Stripe('pk_test_your_key_here');
+        
+        // Create Stripe elements
+        const elements = stripe.elements();
+        const cardElement = elements.create('card');
+        cardElement.mount('#card-element');
+        
+        // Handle form submission
+        const form = document.getElementById('payment-form');
+        form.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            
+            // Show loading state
+            document.getElementById('submit-button').disabled = true;
+            document.getElementById('button-text').style.display = 'none';
+            document.getElementById('button-spinner').style.display = 'inline-block';
+            
+            // Get user data
+            const userId = document.getElementById('user-id').value;
+            const email = document.getElementById('email').value;
+            const amount = document.getElementById('amount').value * 100; // Convert to cents
+            
+            // Create payment intent on your server (you would need backend code for this)
+            // Then confirm the card payment
+            try {
+                const { paymentIntent, error } = await stripe.confirmCardPayment('client_secret_from_your_server', {
+                    payment_method: {
+                        card: cardElement,
+                        billing_details: {
+                            email: email
+                        }
+                    }
+                });
+                
+                if (error) {
+                    showError(error.message);
+                } else if (paymentIntent.status === 'succeeded') {
+                    showSuccess(`Payment successful! Transaction ID: ${paymentIntent.id}`);
+                }
+            } catch (err) {
+                showError(err.message);
+            } finally {
+                // Reset button state
+                document.getElementById('submit-button').disabled = false;
+                document.getElementById('button-text').style.display = 'inline-block';
+                document.getElementById('button-spinner').style.display = 'none';
+            }
+        });
+        
+        function showError(message) {
+            const resultDiv = document.getElementById('payment-result');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = `<div class="alert alert-danger">${message}</div>`;
+        }
+        
+        function showSuccess(message) {
+            const resultDiv = document.getElementById('payment-result');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = `<div class="alert alert-success">${message}</div>`;
+            form.reset();
+            cardElement.clear();
+        }
+    </script>
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2025 Your Company. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="privacy.html">Privacy Policy</a>
+           
+            </div>
+        </div>
+    </footer>
+<script src="script1.js"></script>
+</body>
+
+</html>
+

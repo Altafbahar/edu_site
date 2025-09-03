@@ -1,0 +1,495 @@
+<!doctype html>
+<html class="no-js" lang="en">
+
+<head>
+    <meta charset="utf-8">
+    
+    <!--====== Title ======-->
+    <title>My website</title>
+    
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!--====== Favicon Icon ======-->
+    <link rel="shortcut icon" href="assets/images/favicon.png" type="image/png">
+        
+    <!--====== Animate CSS ======-->
+    <link rel="stylesheet" href="assets/css/animate.css">
+        
+    <!--====== Glide CSS ======-->
+    <link rel="stylesheet" href="assets/css/tiny-slider.css">
+        
+    <!--====== Line Icons CSS ======-->
+    <link rel="stylesheet" href="assets/css/LineIcons.2.0.css">
+        
+    <!--====== Bootstrap CSS ======-->
+    <link rel="stylesheet" href="assets/css/bootstrap-5.0.0-beta1.min.css">
+    
+    <!--====== Default CSS ======-->
+    <link rel="stylesheet" href="assets/css/default.css">
+    
+    <!--====== Style CSS ======-->
+    <link rel="stylesheet" href="assets/css/style.css">
+   
+
+<script>
+    function loadGoogleTranslate() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'en',
+        includedLanguages: 'en,de,ar',
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+        autoDisplay: false // Prevents automatic popup
+      }, 'google_element');
+      
+      // Force re-display on refresh
+      if(sessionStorage.getItem('googleTranslateShown')) {
+        document.querySelector('.goog-te-combo').dispatchEvent(new Event('change'));
+      }
+      sessionStorage.setItem('googleTranslateShown', 'true');
+    }
+  </script>
+    
+</head>
+
+<body>
+   
+
+    <!--====== PRELOADER PART START ======-->
+
+    <div class="preloader">
+        <div class="loader">
+            <div class="ytp-spinner">
+                <div class="ytp-spinner-container">
+                    <div class="ytp-spinner-rotator">
+                        <div class="ytp-spinner-left">
+                            <div class="ytp-spinner-circle"></div>
+                        </div>
+                        <div class="ytp-spinner-right">
+                            <div class="ytp-spinner-circle"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--====== PRELOADER PART ENDS ======-->
+
+    <!--====== HEADER PART START ======-->
+
+    <section id="home" class="header_area">
+        <div id="header_navbar" class="header_navbar">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <nav class="navbar navbar-expand-lg">
+                            <a class="navbar-brand" href="index.html">
+                                <img  src="assets/images/logo.jpg" alt="Logo" style="border-radius: 50%; width: 50px; height: 50px; margin-left: 0px;">
+
+                            </a>
+                        <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                                <span class="toggler-icon"></span>
+                                <span class="toggler-icon"></span>
+                                <span class="toggler-icon"></span>
+                            </button>
+
+                            <div class="collapse navbar-collapse sub-menu-bar" id="navbarSupportedContent" style="margin-right: 30px;">
+                                <ul id="nav" class="navbar-nav ms-auto">
+                                    <li class="nav-item">
+                                        <a class="page-scroll active" href="#home">Home</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="page-scroll" href="#about">About</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="page-scroll" href="#services">Services</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="page-scroll" href="#features">Our Mission</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="page-scroll" href="#team">Team</a>
+                                    </li>
+                        
+                                    <li class="nav-item">
+                                        <a class="page-scroll" href="#contact">Contact</a>
+                                    </li>
+                                    <li style="margin-top: 10px; margin-left: 10px;" >
+                                        <div id="google_element"></div>
+                                        <script src="https://translate.google.com/translate_a/element.js?cb=loadGoogleTranslate"></script>
+                                        <script>
+                                          function loadGoogleTranslate() {
+                                            new google.translate.TranslateElement({
+                                              pageLanguage: 'en',                 // Default language (English)
+                                              includedLanguages: 'en,de,ar,ps',   // Added Pashto (ps)
+                                              layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+                                            }, 'google_element');
+                                          }
+                                        </script>
+                                        
+                                        </li>
+                                   
+                                    
+                                    
+                        
+                                </ul>
+                            </div> <!-- navbar collapse -->
+                        </nav> <!-- navbar -->
+                    </div>
+                </div> <!-- row -->
+            </div> <!-- container -->
+        </div> <!-- header navbar -->
+
+        <div class="header_hero">
+            <div class="single_hero bg_cover d-flex align-items-center" style="background-image: url(assets/images/hero.jpg)">
+                <div class="container">
+                    <div class="row justify-content-center">
+                        <div class="col-lg-8 col-md-10">
+                            <div class="hero_content text-center">
+                                <h2 class="hero_title wow fadeInUp" data-wow-duration="1.3s" data-wow-delay="0.2s" style="font-weight: 300;">
+                                    Educational advices<br> receive it from us
+                                  </h2>
+                                  
+                                <p class="wow fadeInUp" data-wow-duration="1.3s" data-wow-delay="0.5s">Our team can assist you in choosing the right university and selecting the most suitable field of study.
+                                    We're here to guide you every step of the way toward your academic goals.</p>
+                                <a href="program_types.html" class="main-btn wow fadeInUp" data-wow-duration="1.3s" data-wow-delay="0.8s">Explore</a>
+                            </div> <!-- hero content -->
+                        </div>
+                    </div> <!-- row -->
+                </div> <!-- container -->
+            </div> <!-- single hero -->
+        </div> <!-- header hero -->
+    </section>
+
+    <!--====== HEADER PART ENDS ======-->
+    
+    <!--====== FEATURES PART START ======-->
+
+    
+
+    <!--====== FEATURES PART ENDS ======-->
+    
+    <!--====== ABOUT PART START ======-->
+
+    <section id="about" class="pt-130">
+        <div class="about_area">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="about_content pt-120 pb-130">
+                            <div class="section_title pb">
+                                <h4 class="title wow fadeInUp" data-wow-duration="1.3s" data-wow-delay="0.2s">About Our
+                                    Creative Proccess</h4>
+                                <p class="wow fadeInUp" data-wow-duration="1.3s" data-wow-delay="0.4s"> 
+                                    We help students discover their ideal field of study and find the best universities both abroad and within their own country. By understanding their interests and goals, we guide them toward programs that match their passions and career aspirations.</p>
+                                <p class="wow fadeInUp" data-wow-duration="1.3s" data-wow-delay="0.6s">
+                                    Our support ensures a smooth application process, helping students achieve their academic dreams with confidence.</p>
+                            </div> <!-- section title -->
+                            <a href="#contact" class="main-btn wow fadeInUp" data-wow-duration="1.3s"
+                                data-wow-delay="0.7s">Learn More</a>
+                        </div> <!-- about content -->
+                    </div>
+                </div> <!-- row -->
+            </div> <!-- container -->
+            
+            <div class="about_image bg_cover wow fadeInLeft" data-wow-duration="1.3s" data-wow-delay="0.2s"
+                style="background-image: url(assets/images/about.jpg)">
+                <div class="image_content">
+                    <h4 class="experience"><span>5</span> Years of Experience</h4>
+                </div>
+            </div> <!-- about image -->
+        </div>
+    </section>
+
+    <!--====== ABOUT PART ENDS ======-->
+    
+    <!--====== FEATURES PART START ======-->
+
+    <section id="services" class="features_area pt-120">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-6">
+                    <div class="section_title text-center pb-25">
+                        <h4 class="title wow fadeInUp" data-wow-duration="1.3s" data-wow-delay="0.2s">Our Services</h4>
+                        <p class="wow fadeInUp" data-wow-duration="1.3s" data-wow-delay="0.4s">We help students choose the best field and university, locally or abroad, to achieve their educational goals.</p>
+                    </div> <!-- section title -->
+                </div>
+            </div> <!-- row -->
+            <div class="row">
+                <div class="col-lg-4 col-md-6">
+                    <div class="single_features text-center mt-60 wow fadeInUp" data-wow-duration="1.3s"
+                        data-wow-delay="0.2s">
+                        <i class="lni lni-briefcase"></i>
+                        <h4 class="features_title">Personalized Career Guidance</h4>
+                        <p>Personalized Career Guidance: We help students discover their strengths and choose the ideal field of study aligned with their goals.</p>
+                    </div> <!-- single features -->
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="single_features text-center mt-60 wow fadeInUp" data-wow-duration="1.3s"
+                        data-wow-delay="0.3s">
+                        <i class="lni lni-clipboard"></i>
+                        <h4 class="features_title">University Selection Support</h4>
+                        <p>University Selection Support: We assist in finding top-ranked universities locally and abroad that offer the best programs. .</p>
+                    </div> <!-- single features -->
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="single_features text-center mt-60 wow fadeInUp" data-wow-duration="1.3s"
+                        data-wow-delay="0.4s">
+                        <i class="lni lni-target-revenue"></i>
+                        <h4 class="features_title">Application Assistance</h4>
+                        <p>We guide students through document preparation and application submission to boost admission chances.</p>
+                    </div> <!-- single features -->
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="single_features text-center mt-60 wow fadeInUp" data-wow-duration="1.3s"
+                        data-wow-delay="0.2s">
+                        <i class="lni lni-invention"></i>
+                        <h4 class="features_title">Internship & Professional Connections</h4>
+                        <p>We connect students with industry professionals for internships and real-world experience.</p>
+                    </div> <!-- single features -->
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="single_features text-center mt-60 wow fadeInUp" data-wow-duration="1.3s"
+                        data-wow-delay="0.3s">
+                        <i class="lni lni-bar-chart"></i>
+                        <h4 class="features_title">Scholarship and Financial Aid Advice</h4>
+                        <p>We help students find scholarships and financial aid to make education affordable.</p>
+                    </div> <!-- single features -->
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="single_features text-center mt-60 wow fadeInUp" data-wow-duration="1.3s"
+                        data-wow-delay="0.4s">
+                        <i class="lni lni-calendar"></i>
+                        <h4 class="features_title">Post-Admission Support</h4>
+                        <p>We provide visa, accommodation, and settling-in support for a smooth transition abroad or locally.</p>
+                    </div> <!-- single features -->
+                </div>
+            </div> <!-- row -->
+        </div> <!-- container -->
+    </section>
+
+    <section id="features" class="features_area pt-120">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-6">
+                    <div class="section_title text-center pb-25">
+                        <h4 class="title wow fadeInUp" data-wow-duration="1.3s" data-wow-delay="0.2s">Why Choose Us</h4>
+                        <p class="wow fadeInUp" data-wow-duration="1.3s" data-wow-delay="0.4s">Our team helps you find the right field and a top-ranked university that matches your interests and goals.</p>
+                    </div> <!-- section title -->
+                </div>
+            </div> <!-- row -->
+            <div class="row justify-content-center">
+                <div class="col-lg-4 col-md-7">
+                    <div class="single_features text-center mt-30 wow fadeInUp" data-wow-duration="1.3s"
+                        data-wow-delay="0.2s">
+                        
+                        <h4 class="features_title">know about universities</a></h4>
+                        <p>We will do our best to secure your admission to top universities that fulfill your aspirations .</p>
+                    </div> <!-- single features -->
+                </div>
+                <div class="col-lg-4 col-md-7">
+                    <div class="single_features text-center mt-30 wow fadeInUp" data-wow-duration="1.3s"
+                        data-wow-delay="0.4s">
+                     
+                        <h4 class="features_title"> Mentors for Internships</a></h4>
+                        <p>We connect you with experienced industry professionals for real-time guidance and valuable internship opportunities to kickstart your career.</p>
+                    </div> <!-- single features -->
+                </div>
+                <div class="col-lg-4 col-md-7">
+                    <div class="single_features text-center mt-30 wow fadeInUp" data-wow-duration="1.3s"
+                        data-wow-delay="0.6s">
+                       
+                        <h4 class="features_title">Future Job Opportunities</a></h4>
+                        <p>We offer pathways to promising job opportunities to support your career growth.</p>
+                    </div> <!-- single features -->
+                </div>
+            </div> <!-- row -->
+        </div> <!-- container -->
+    </section>
+
+    <!--====== FEATURES PART ENDS ======-->
+    
+    <!--====== PORTFOLIO PART START ======-->
+
+   
+
+    <!--====== PORTFOLIO PART ENDS ======-->
+    
+    <!--====== PRICING PART START ======-->
+
+    
+
+    <!--====== PRICING PART ENDS ======-->
+    
+    <!--====== TEAM PART START ======-->
+
+    <section id="team" class="team_area pt-120 pb-130">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-6">
+                    <div class="section_title text-center pb-25">
+                        <h4 class="title wow fadeInUp" data-wow-duration="1.3s" data-wow-delay="0.2s">Meet The Team</h4>
+                        <p class="wow fadeInUp" data-wow-duration="1.3s" data-wow-delay="0.4s">Our team is here to guide you in selecting the best university and the right field of study.</p>
+                    </div> <!-- section title -->
+                </div>
+            </div> <!-- row -->
+            <div class="row justify-content-center team_active">
+                <div class="col-lg-4 col-md-8 col-sm-10">
+                    <div class="single_team mt-30 wow fadeInUp" data-wow-duration="1.3s" data-wow-delay="0.2s">
+                        <img src="assets/images/altaf.jpg" alt="team" style="height: 450px; width: 350px;">
+                        
+                        <div class="team_content">
+                            <h4 class="team_name"><a href="#0">Altaf Bahar.</a></h4>
+                            <p>Frontdend Developer</p>
+                            <ul class="social">
+                                <li><a href="#0"><i class="lni lni-facebook-filled"></i></a></li>
+                                <li><a href="#0"><i class="lni lni-twitter-original"></i></a></li>
+                                <li><a href="#0"><i class="lni lni-linkedin-original"></i></a></li>
+                            </ul>
+                        </div>
+                    </div> <!-- single team -->
+                </div>
+                <div class="col-lg-4 col-md-8 col-sm-10">
+                    <div class="single_team mt-30 wow fadeInUp" data-wow-duration="1.3s" data-wow-delay="0.3s">
+                        <img src="assets/images/team-2.jpg" alt="team">
+
+                        
+                        <div class="team_content">
+                            <h4 class="team_name"><a href="#0">Thomas L.</a></h4>
+                            <p>UX Designer</p>
+                            <ul class="social">
+                                <li><a href="#0"><i class="lni lni-facebook-filled"></i></a></li>
+                                <li><a href="#0"><i class="lni lni-twitter-original"></i></a></li>
+                                <li><a href="#0"><i class="lni lni-linkedin-original"></i></a></li>
+                            </ul>
+                        </div>
+                    </div> <!-- single team -->
+                </div>
+                <div class="col-lg-4 col-md-8 col-sm-10">
+                    <div class="single_team mt-30 wow fadeInUp" data-wow-duration="1.3s" data-wow-delay="0.4s">
+                        <img src="assets/images/team-2.jpg" alt="team">
+                        
+                        <div class="team_content">
+                            <h4 class="team_name"><a href="#0">Rob Percy</a></h4>
+                            <p>Creative Designer</p>
+                            <ul class="social">
+                                <li><a href="#0"><i class="lni lni-facebook-filled"></i></a></li>
+                                <li><a href="#0"><i class="lni lni-twitter-original"></i></a></li>
+                                <li><a href="#0"><i class="lni lni-linkedin-original"></i></a></li>
+                            </ul>
+                        </div>
+                    </div> <!-- single team -->
+                </div>
+            </div> <!-- row -->
+        </div> <!-- container -->
+    </section>
+
+    <!--====== TEAM PART ENDS ======-->
+    
+    <!--====== TESTIMONIAL PART START ======-->
+
+   
+    <!--====== BLOG PART ENDS ======-->
+    
+    <!--====== CONTACT PART START ======-->
+
+    <section id="contact" class="contact_area bg_cover pt-120 pb-130" style="background-image: url(assets/images/contact_bg.jpg)">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-6">
+                    <div class="section_title section_title_2 text-center pb-25">
+                        <h4 class="title wow fadeInUp" data-wow-duration="1.3s" data-wow-delay="0.2s">Contact Us</h4>
+                        <p class="wow fadeInUp" data-wow-duration="1.3s" data-wow-delay="0.4s" style="font-weight: 250;">Tell us about yourself, your background, and your interest in studying abroad, especially in the country that is your dream destination for education.
+                        
+                    </div> <!-- section title -->
+                </div>
+            </div> <!-- row -->
+            
+            <form id="contact-form" action="contact.php" method="post" class="wow fadeInUp"
+                data-wow-duration="1.3s" data-wow-delay="0.4s">
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="single_form">
+                            <input type="text" placeholder="Name" name="name" id="name" required>
+                        </div> <!-- single form -->
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="single_form">
+                            <input type="email" placeholder="Email" name="email" id="email" required>
+                        </div> <!-- single form -->
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="single_form">
+                            <input type="text" placeholder="Phone Number" name="number" id="number" required>
+                        </div> <!-- single form -->
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="single_form">
+                            <input type="text" placeholder="Subject" name="subject" id="subject" required>
+                        </div> <!-- single form -->
+                    </div>
+                    <div class="col-lg-12">
+                        <div class="single_form">
+                            <textarea placeholder="Message" name="message" id="message" required></textarea>
+                        </div> <!-- single form -->
+                    </div>
+                    
+                    <p class="form-message"></p>
+                    
+                    <div class="col-lg-12">
+                        <div class="single_form text-center">
+                            <button class="submitbtn" name="submitbtn" type="submit">SUBMIT</button>
+                        </div> <!-- single form -->
+                    </div>
+                </div> <!-- row -->
+            </form>
+        </div> <!-- container -->
+    </section>
+
+    <!--====== CONTACT PART ENDS ======-->
+    
+    <!--====== FOOTER PART START ======-->
+
+    <footer id="footer" class="footer_area">
+        <div class="container">
+            <div class="footer_wrapper text-center d-lg-flex align-items-center justify-content-between">
+                <p class="credit">Designed and Developed by <a href="https://uideck.com" rel="nofollow">UIdeck</a></p>
+                <div class="footer_social pt-15">
+                    <ul>
+                        <li><a href="#0"><i class="lni lni-facebook-original"></i></a></li>
+                        <li><a href="#0"><i class="lni lni-twitter-original"></i></a></li>
+                        <li><a href="#0"><i class="lni lni-instagram-original"></i></a></li>
+                        <li><a href="#0"><i class="lni lni-linkedin-original"></i></a></li>
+                    </ul>
+                </div> <!-- footer social -->
+            </div> <!-- footer wrapper -->
+        </div> <!-- container -->
+    </footer>
+
+    <!--====== FOOTER PART ENDS ======-->
+    
+    <!--====== BACK TOP TOP PART START ======-->
+
+    <a href="#" class="back-to-top"><i class="lni lni-chevron-up"></i></a>
+
+    <!--====== BACK TOP TOP PART ENDS ======-->
+
+    
+    <!--====== Bootstrap js ======-->
+    <script src="assets/js/bootstrap.bundle-5.0.0-beta1.min.js"></script>
+    
+    <!--====== glide js ======-->
+    <script src="assets/js/tiny-slider.js"></script>
+    
+    <!--====== wow js ======-->
+    <script src="assets/js/wow.min.js"></script>
+    
+    <!--====== Main js ======-->
+    <script src="assets/js/main.js"></script>
+
+  
+ <p>the website is safe and under construction</p>
+    
+</body>
+
+</html>
